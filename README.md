@@ -49,8 +49,26 @@ Files:
 4. Evaluation with ROC-AUC, precision, recall, and F1
 5. Threshold selection based on the cost of missing a late invoice versus chasing an invoice that would have been paid on time
 
-Status: data generation is complete. Modelling has not started yet.
+## Results
 
+Models were trained on 80% of the data and evaluated on a held-out test set of 1,000 invoices (107 late, 893 on time). The decision threshold was chosen on the training set using 5-fold cross-validation, to maximise F1.
+
+| Model | Threshold | ROC-AUC | Precision | Recall | F1 |
+|---|---|---|---|---|---|
+| Logistic regression | 0.52 | 0.656 | 0.168 | 0.533 | 0.256 |
+| Random forest | 0.46 | 0.550 | 0.120 | 0.374 | 0.181 |
+
+Logistic regression performs better on every metric. The random forest is close to random ranking (ROC-AUC 0.550), which suggests it overfits the small number of late invoices in the training data.
+
+The signal in this synthetic dataset is weak. A ROC-AUC of 0.656 means the model ranks a late invoice above an on-time one about two-thirds of the time, which is useful for prioritisation but not for confident decisions on individual invoices.
+
+Run the model with:
+
+```
+pip3 install scikit-learn
+python3 scripts/train_model.py
+
+```
 ## Known Limitations
 
 - Late payment risk is generated from a hidden customer risk score, so `prior_late_count_12m` is a simulated history, not real payment history.
