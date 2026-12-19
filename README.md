@@ -15,7 +15,6 @@ All data is synthetic and generated with a fixed random seed (2026). It contains
 Files:
 - `data/raw/invoices_dummy.csv` (generated dataset)
 - `output/invoices_dummy.xlsx` (same data in Excel)
-- `scripts/generate_invoices_dummy.py` (generator script)
 
 ### Columns
 
